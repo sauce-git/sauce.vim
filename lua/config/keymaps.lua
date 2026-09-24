@@ -17,6 +17,16 @@ map("n", "[[", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "]]", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 map("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 
+-- Open the current HTML file in the default browser
+map("n", "<leader>html", function()
+  local path = vim.fn.expand("%:p")
+  if path == "" or vim.fn.filereadable(path) == 0 then
+    vim.notify("Save the file before opening it", vim.log.levels.WARN)
+    return
+  end
+  vim.fn.jobstart({ "xdg-open", path }, { detach = true })
+end, { desc = "Open HTML in browser" })
+
 -- diagnostics
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev Diagnostic" })

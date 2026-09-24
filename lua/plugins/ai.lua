@@ -1,5 +1,5 @@
 -- ============================================================
--- AI Tools Integration (OpenCode, Claude Code)
+-- AI Tools Integration (OpenCode, Claude Code, Codex)
 -- ============================================================
 
 local M = {}
@@ -56,6 +56,11 @@ local tools = {
     name = "Claude Code",
     buf_name = "claude://terminal",
     cmd = "claude",
+  },
+  {
+    name = "Codex",
+    buf_name = "codex://terminal",
+    cmd = "codex",
   },
 }
 
