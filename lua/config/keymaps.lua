@@ -24,7 +24,10 @@ map("n", "<leader>html", function()
     vim.notify("Save the file before opening it", vim.log.levels.WARN)
     return
   end
-  vim.fn.jobstart({ "xdg-open", path }, { detach = true })
+  local _, err = vim.ui.open(path)
+  if err then
+    vim.notify(err, vim.log.levels.ERROR)
+  end
 end, { desc = "Open HTML in browser" })
 
 -- diagnostics
