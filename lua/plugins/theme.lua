@@ -1,6 +1,5 @@
-local hostname = vim.fn.hostname()
-
-if hostname == "sauce" then
+-- Transparent background on the Linux desktops (the terminal there is translucent).
+if vim.fn.has("linux") == 1 then
   vim.pack.add({
     {
       src = "https://github.com/tribela/transparent.nvim.git",
